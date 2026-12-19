@@ -15,7 +15,7 @@
 
 Name:		mod_auth_openidc
 Version:	2.4.9.4
-Release:	1.1%{?dist}
+Release:	1.2%{?dist}
 Summary:	OpenID Connect auth module for Apache HTTP Server
 
 License:	ASL 2.0
@@ -25,6 +25,8 @@ Source0:	https://github.com/zmartzone/mod_auth_openidc/archive/v%{version}.tar.g
 Patch1: mod_auth_openidc-2.4.9.4-CVE-2025-3891.patch
 # CVE-2026-54789 - adapted from github.com: https://github.com/OpenIDC/mod_auth_openidc/commit/8017478471cc071c49aa073c5c9be652a73a8630.patch (relative to the source it omits 10 changed lines)
 Patch2: mod_auth_openidc-2.4.9.4-CVE-2026-54789.patch
+# CVE-2025-31492 - adapted from github.com: https://github.com/OpenIDC/mod_auth_openidc/commit/b59b8ad63411857090ba1088e23fe414c690c127.patch (code hunks re-anchored to 2.4.9.4; ChangeLog, version bump and metrics counter omitted)
+Patch3: mod_auth_openidc-2.4.9.4-CVE-2025-31492.patch
 
 BuildRequires:  gcc
 BuildRequires:	httpd-devel
@@ -47,6 +49,7 @@ an OpenID Connect Relying Party and/or OAuth 2.0 Resource Server.
 %setup -q
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
 
 %build
 # workaround rpm-buildroot-usage
@@ -100,6 +103,9 @@ install -m 700 -d $RPM_BUILD_ROOT%{httpd_pkg_cache_dir}/cache
 %dir %attr(0700, apache, apache) %{httpd_pkg_cache_dir}/cache
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 2.4.9.4-1.2
+- Fix CVE-2025-31492
+
 * Sun Dec 06 2026 pmp <packager@ciq.com> - 2.4.9.4-1.1
 - Fix CVE-2025-3891
 - Fix CVE-2026-54789
